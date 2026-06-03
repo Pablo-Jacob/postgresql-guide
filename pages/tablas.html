@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Sistemas I</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <img src="../assets/images/Postgresql_logo.png" width="50">
+
+        <h1>Guía Interactiva para Aprender PostgreSQL</h1>
+    </header>
+
+    <main>
+        <h1>Creación de Tablas</h1>
+
+        <hr>
+
+        <p>Las tablas permiten organizar y almacenar información dentro de una base de datos.</p>
+
+        <h2>Ejemplo</h2>
+
+        <pre>
+            CREATE TABLE productos(
+                id_producto SERIAL PRIMARY KEY,
+                descripcion VARCHAR(100),
+                precio_unitario NUMERIC(10, 2)
+            );
+        </pre>
+
+        <h2>Explicación</h2>
+
+        <ul>
+            <li><strong>SERIAL:</strong> genera valores automáticos.</li>
+            <li><strong>PRIMARY KEY:</strong> identifica de forma única cada registro.</li>
+            <li><strong>VARCHAR(100):</strong> almacena texto.</li>
+            <li><strong>NUMERIC(10, 2):</strong> almacena números decimales.</li>
+        </ul>
+
+        <img src="../assets/images/Cap_4.png" class="captura">
+
+        <hr>
+
+        <a href="./bases_de_datos.html">Anterior</a>
+        |
+        <a href="./crud.html">Siguiente</a>
+    </main>
+
+    <footer>©Pablo Jacob 2026</footer>
+</body>
+</html>

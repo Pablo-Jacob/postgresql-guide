@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Sistemas I</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <img src="../assets/images/Postgresql_logo.png" width="50">
+
+        <h1>Guía Interactiva para Aprender PostgreSQL</h1>
+    </header>
+
+    <main>
+        <h1>Operaciones CRUD</h1>
+
+        <hr>
+
+        <p>
+            CRUD es el conjunto de operaciones básicas utilizadas para administrar registros.
+        </p>
+        
+        <ul>
+            <li>Create (Insertar)</li>
+            <li>Read (Consultar)</li>
+            <li>Update (Actualizar)</li>
+            <li>Delete (Eliminar)</li>
+        </ul>
+
+        <hr>
+
+        <h2>INSERT</h2>
+
+        <pre>
+            INSERT INTO productos(descripcion, precio_unitario)
+                VALUES('Laptop HP', 5000.00);
+        </pre>
+
+        <p>Permite agregar nuevos registros a una tabla.</p>
+
+        <img src="../assets/images/Cap_5.png" class="captura">
+
+        <h2>SELECT</h2>
+
+        <pre>SELECT * FROM productos;</pre>
+
+        <p>Permite consultar los registros almacenados.</p>
+
+        <img src="../assets/images/Cap_6.png" class="captura">
+
+        <hr>
+
+        <h2>UPDATE</h2>
+
+        <pre>
+            UPDATE productos
+                SET precio_unitario = 5500.00
+            WHERE id_producto = 1;
+        </pre>
+
+        <p>Permite modificar información existente.</p>
+
+        <p>Antes</p>
+
+        <img src="../assets/images/Cap_6.png" class="captura">
+
+        <p>Después</p>
+
+        <img src="../assets/images/Cap_7.png" class="captura">
+
+        <img src="../assets/images/Cap_8.png" class="captura">
+
+        <hr>
+
+        <h2>DELETE</h2>
+
+        <pre>
+            DELETE FROM productos
+            WHERE id_producto = 1;
+        </pre>
+
+        <p>Permite eliminar registros.</p>
+
+        <p>Antes</p>
+
+        <img src="../assets/images/Cap_6.png" class="captura">
+
+        <p>Después</p>
+
+        <img src="../assets/images/Cap_9.png" class="captura">
+
+        <img src="../assets/images/Cap_10.png" class="captura">
+
+        <hr>
+
+        <a href="./tablas.html">Anterior</a>
+        |
+        <a href="./procedimientos.html">Siguiente</a>
+    </main>
+
+    <footer>©Pablo Jacob 2026</footer>
+</body>
+</html>

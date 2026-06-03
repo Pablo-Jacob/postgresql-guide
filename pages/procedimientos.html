@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Sistemas I</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <img src="../assets/images/Postgresql_logo.png" width="50">
+
+        <h1>Guía Interactiva para Aprender PostgreSQL</h1>
+    </header>
+
+    <main>
+        <h1>Procedimientos Almacenados</h1>
+
+        <hr>
+
+        <p>
+            Un procedimiento almacenado es un bloque de instrucciones SQL
+            que puede ejecutarse cuando sea necesario.
+        </p>
+
+        <pre>
+            CREATE OR REPLACE PROCEDURE sp_productos_insert(
+                p_descripcion VARCHAR(100),
+                p_precio_unitario DECIMAL(10, 2)
+            )
+            LANGUAGE plpgsql
+            AS $$
+            BEGIN
+                INSERT INTO productos(descripcion, precio_unitario)
+                    VALUES(p_descripcion, p_precio_unitario);
+            END;
+            $$;
+        </pre>
+
+        <img src="../assets/images/Cap_11.png" class="captura">
+
+        <h2>Ejecución</h2>
+
+        <pre>
+            CALL sp_productos_insert('Teclado Inalambrico Logitech', 292.00);
+        </pre>
+
+        <img src="../assets/images/Cap_12.png" class="captura">
+
+        <img src="../assets/images/Cap_13.png" class="captura">
+
+        <hr>
+
+        <a href="./crud.html">Anterior</a>
+        |
+        <a href="./triggers.html">Siguiente</a>
+    </main>
+
+    <footer>©Pablo Jacob 2026</footer>
+</body>
+</html>

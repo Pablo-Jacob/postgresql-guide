@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Sistemas I</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <img src="../assets/images/Postgresql_logo.png" width="50">
+
+        <h1>Guía Interactiva para Aprender PostgreSQL</h1>
+    </header>
+
+    <main>
+        <h1>Triggers</h1>
+
+        <hr>
+
+        <p>
+            Un trigger es un mecanismo que permite ejecutar acciones automáticamente
+            cuando ocurre un evento en una tabla.
+        </p>
+        
+        <h2>Tabla de Bitácora</h2>
+
+        <p>
+            Para registrar automáticamente las operaciones realizadas sobre la tabla
+            <strong>productos</strong>, se creó una tabla adicional llamada
+            <strong>productos_bitacora</strong>.
+        </p>
+
+        <p>
+            Una bitácora es una estructura utilizada para almacenar información histórica
+            sobre los cambios realizados en una base de datos. Gracias a ella es posible
+            conocer qué operaciones se ejecutaron y cuándo ocurrieron.
+        </p>
+
+        <p>
+            En este ejemplo, la tabla <strong>productos_bitacora</strong> se utilizará para
+            registrar cada nuevo producto insertado en la tabla
+            <strong>productos</strong>.
+        </p>
+
+        <h3>Creación de la Tabla</h3>
+
+        <pre>
+            CREATE TABLE productos_bitacora(
+                id_bitacora     SERIAL PRIMARY KEY,
+                id_producto     INT,
+                descripcion     VARCHAR(100),
+                precio_unitario DECIMAL(10, 2),
+                fecha_hora      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                operacion       VARCHAR(10)
+            );
+        </pre>
+
+        <h3>Importancia de la Bitácora</h3>
+
+        <p>
+            Las tablas de bitácora son ampliamente utilizadas en sistemas empresariales
+            para realizar auditorías, monitorear cambios y mantener un historial de las
+            operaciones efectuadas por los usuarios o por los procesos automáticos del
+            sistema.
+        </p>
+
+        <h2>Función asociada a un Trigger</h2>
+
+        <pre>
+            CREATE OR REPLACE FUNCTION fn_productos_insert()
+            RETURNS TRIGGER
+            AS $$
+            BEGIN
+                INSERT INTO
+                    productos_bitacora
+                    (
+                        id_producto,
+                        descripcion,
+                        precio_unitario,
+                        operacion
+                    )
+                    VALUES
+                    (
+                        NEW.id_producto,
+                        NEW.descripcion,
+                        NEW.precio_unitario,
+                        'INSERT'
+                    );
+                RETURN NEW;
+            END;
+            $$ LANGUAGE plpsql;
+        </pre>
+
+        <img src="../assets/images/Cap_14.png" class="captura">
+
+        <h2>Creción del Trigger</h2>
+
+        <pre>
+            CREATE TRIGGER tg_productos_insert
+            AFTER INSERT
+            ON productos
+            FOR EACH ROW
+            EXECUTE FUNCTION fn_productos_insert();
+        </pre>
+
+        <img src="../assets/images/Cap_15.png" class="captura">
+
+        <h2>Funcionamiento</h2>
+
+        <ol>
+            <li>Se inserta un producto.</li>
+            <li>El trigger detecta el evento.</li>
+            <li>Se ejecuta la función asociada.</li>
+            <li>La información queda registrada en la bitácora.</li>
+        </ol>
+
+        <img src="../assets/images/Cap_16.png" class="captura">
+
+        <img src="../assets/images/Cap_17.png" class="captura">
+
+        <hr>
+
+        <a href="./procedimientos.html">Anterior</a>
+        |
+        <a href="../index.html">Inicio</a>
+    </main>
+
+    <footer>©Pablo Jacob 2026</footer>
+</body>
+</html>

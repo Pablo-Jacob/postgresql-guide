@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Sistemas I</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <img src="../assets/images/Postgresql_logo.png" width="50">
+
+        <h1>Guía Interactiva para Aprender PostgreSQL</h1>
+    </header>
+
+    <main>
+        <h1>Creación de Bases de Datos</h1>
+
+        <hr>
+
+        <p>
+            Una base de datos es un conjunto organizado de información que permite almacenar,
+            consultar y administrar datos de manera eficiente.
+        </p>
+
+        <h2>Creación de una Base de Datos desde pgAdmin 4</h2>
+
+        <ol>
+            <li>
+                Abrir pgAdmin 4 e iniciar sesión utilizando la contraseña configurada
+                durante la instalación.
+            </li>
+
+            <li>
+                En el panel lateral izquierdo, expandir el servidor PostgreSQL.
+            </li>
+
+            <li>
+                Localizar la opción <strong>Databases</strong>.
+            </li>
+
+            <img src="../assets/images/Cap_1.png" class="captura">
+
+            <li>
+                Hacer clic derecho sobre <strong>Databases</strong>.
+            </li>
+
+            <li>
+                Seleccionar la opción <strong>Create → Database...</strong>.
+            </li>
+
+            <li>
+                En el campo <strong>Database</strong> ingresar un nombre.
+            </li>
+
+            <img src="../assets/images/Cap_2.png" class="captura">
+
+            <li>
+                Presionar el botón <strong>Save</strong>.
+            </li>
+
+            <img src="../assets/images/Cap_3.png" class="captura">
+        </ol>
+
+        <h2>Creación mediante SQL</h2>
+
+        <p>También es posible crear una base de datos utilizando el Query Tool.</p>
+
+        <pre>CREATE DATABASE tienda;</pre>
+
+        <p>
+            La instrucción CREATE DATABASE crea una nueva base de datos llamada
+            <strong>tienda</strong>.
+        </p>
+
+        <h2>Verificación</h2>
+
+        <p>
+            Después de guardar la base de datos, esta aparecerá dentro del apartado
+            <strong>Databases</strong> en pgAdmin 4.
+        </p>
+
+        <h2>Video de apoyo</h2>
+
+        <p>Tutorial utilizado para la creación de la base de datos:</p>
+
+        <a href="https://youtu.be/rQGL0S5vLFs?si=rPZ_S65IySEwB8Hf" target="_blank">
+            Ver tutorial en YouTube
+        </a>
+
+        <hr>
+
+        <a href="./instalacion.html">Anterior</a>
+        |
+        <a href="./tablas.html">Siguiente</a>
+    </main>
+
+    <footer>©Pablo Jacob 2026</footer>
+</body>
+</html>
